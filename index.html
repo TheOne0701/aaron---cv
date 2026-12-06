@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ff2a2a'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='900' font-style='italic' font-size='15' fill='%23fff'%3E07%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800;900&family=Saira:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800;900&family=Saira:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <script>document.documentElement.classList.add('js')</script>
 <style>
 :root{
@@ -490,21 +490,35 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
   .js .rv{opacity:1;transform:none}
 }
+
+
+/* ---------- printed CV: the original professional sheet, nothing else ---------- */
+#cvprint{display:none}
+#cvprint.sheet{background:var(--paper);color:var(--ink);padding:clamp(20px,5vw,48px);will-change:transform;font-size:13px;line-height:1.55}
+#cvprint.sheet h1{font:400 clamp(36px,8vw,54px)/1.02 'Century Gothic','Questrial','Poppins',system-ui,sans-serif;letter-spacing:.01em;margin:0 0 10px}
+#cvprint.sheet .contact{font-size:11px;margin:0 0 14px;color:var(--ink2);overflow-wrap:anywhere}
+#cvprint.sheet h2{font-size:12px;font-weight:700;letter-spacing:.02em;margin:18px 0 6px;color:var(--ink)}
+#cvprint.sheet h3{font-size:13px;margin:0}#cvprint.sheet h3.gap{margin-top:10px}
+#cvprint.sheet p{margin:0 0 4px}#cvprint .meta{color:var(--ink);font-weight:400}
+#cvprint.sheet ul{margin:4px 0 0;padding-left:18px}#cvprint.sheet li{margin-bottom:4px}
+#cvprint.sheet ul.cols{columns:2;column-gap:28px}#cvprint.sheet ul.cols li{break-inside:avoid}
+@media(max-width:560px){#cvprint.sheet ul.cols{columns:1}}
+#cvprint .langs{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-items:start}
+#cvprint .langs div{margin-bottom:8px}
+#cvprint .langs .r{display:flex;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:3px;margin:0 0 3px}
+#cvprint .langs i{display:block;font-style:normal}
+#cvprint.sheet a{color:var(--ink);overflow-wrap:anywhere}
 @media print{
-  .cellwrap .cell,#rccv{display:none!important}
-  @page{margin:14mm}
-  .pr-only{display:block!important}.bp,#confetti,.sports,.flip .fb,.pod-hint,.rx,.rad .sub{display:none!important}.flip .in{transform:none!important}
-  body{background:#fff;color:#111;font-size:11pt}
-  body::before,body::after,.bar,#scene,.dash,.hint,.ctas,.vis,.tabs,.note,.toast,.map,.band,.kerb,.flag,.row,.livery,.lic .face,.step .blk,.medal,.wave,.radio .rh,.links em{display:none!important}
-  *{color:#111!important;background:none!important;border-color:#bbb!important;box-shadow:none!important;-webkit-text-stroke:0!important;filter:none!important}
-  .js .rv,.name span,.role,.kicker{opacity:1!important;transform:none!important;animation:none!important}
-  .hero{min-height:0}.hero .wrap{padding:0}.name{font-size:32pt}
-  section.sec{padding:14pt 0 0}.sh{margin-bottom:8pt}.sh h2{font-size:18pt}.sh::after,.sh p{display:none}
-  .panel{border:0!important;padding:0!important}
-  .drv,.spec,.grid,.quali,.pod,.more{display:block}
-  .part,.card,.season,.step,.rad,.lead2{margin-bottom:8pt;break-inside:avoid;padding:0!important}
-  .pnl{display:block!important}.feat-top,.pinfo{padding:0 0 6pt}
-  .links{display:block}.links a{display:block;padding:2pt 0;border:0}
+  @page{size:A4;margin:12mm}
+  :root{color-scheme:light!important}
+  html,body{background:#fff!important;color:#14202c!important;margin:0}
+  body::before,body::after{display:none!important}
+  body>*:not(#cvprint){display:none!important}
+  #cvprint{display:block!important;--paper:#fff;--ink:#14202c;--ink2:#4c5d6e;--rule:#cfd8e1;padding:0!important;font-family:'IBM Plex Sans',system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #cvprint h1,#cvprint h2,#cvprint h3{line-height:1.15;font-style:normal;text-transform:none}
+  #cvprint h2,#cvprint h3{font-family:'Chakra Petch',system-ui,sans-serif;font-weight:700;break-after:avoid}
+  #cvprint h1{line-height:1.02}
+  #cvprint li{break-inside:avoid}
 }
 </style>
 </head>
@@ -875,6 +889,48 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
  <svg viewBox="0 0 200 130"><path id="track" class="tk" d="M30 100 L120 100 Q150 100 160 80 L172 52 Q178 34 162 26 L128 18 Q110 14 104 30 L96 52 Q90 64 76 60 L48 50 Q30 44 22 60 L18 80 Q16 100 30 100 Z"/><path id="trk2" class="tk2" d="M30 100 L120 100 Q150 100 160 80 L172 52 Q178 34 162 26 L128 18 Q110 14 104 30 L96 52 Q90 64 76 60 L48 50 Q30 44 22 60 L18 80 Q16 100 30 100 Z"/><rect x="28" y="94" width="4" height="12" fill="#fff"/><circle id="dot" r="5" fill="#ffd400" stroke="#0b0b0d" stroke-width="2"/></svg></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+ <article class="sheet" id="cvprint" aria-hidden="true">
+  <h1>AARON<br>JAISON</h1>
+  <p class="contact">+91 7304741249 &nbsp;|&nbsp; jaisonaaron1@gmail.com &nbsp;|&nbsp; Bengaluru India</p>
+
+  <h2>PROFILE</h2>
+  <p>Robotics and Mechatronics student with hands-on experience in robotic mechanisms, embedded control, CAD modeling, and electromechanical integration. Applies technical software skills, clear communication, and strong time management to support design and development tasks. Brings a quick-learning mindset, careful work habits, and an interest in robotics, mechanical design, and embedded systems.</p>
+
+  <h2>TECHNICAL SKILLS</h2>
+  <ul class="cols"><li>Fusion 360, SOLIDWORKS, Autodesk Inventor, 3D printing</li><li>Python, C, C++, Java</li><li>ESP32, PCA9685, MPU6050, Raspberry Pi, PWM servo control, hardware-software integration, Git</li><li>Bipedal and serpentine locomotion, tendon-driven mechanisms, prototyping</li><li>Sensor integration</li><li>Problem solving</li><li>Technical documentation</li><li>Active listening</li></ul>
+
+  <h2>EDUCATION</h2>
+  <h3>B.Tech : Robotics and Mechatronics</h3>
+  <p class="meta">CHRIST (Deemed To Be University) | Bengaluru | Expected in Jan 2029</p>
+  <ul><li>3.79 GPA - SEM 1</li><li>3.87 GPA - SEM 2</li><li>3.90 GPA - SEM 3</li><li><b>Honors Programme in Additive Manufacturing</b><br><span class="meta">CHRIST (Deemed to be University) | Currently Pursuing</span></li></ul>
+  <h3 class="gap">ISC (Class XII): Science</h3>
+  <p class="meta">Hiranandani Foundation School | Thane | Jan 2025<br>GPA: 91.5%</p>
+  <h3 class="gap">ICSE (Class X)</h3>
+  <p class="meta">Hiranandani Foundation School | Thane | Jan 2023<br>GPA: 96.2%</p>
+
+  <h2>PERSONAL INFORMATION</h2>
+  <p>Title: B.Tech Student | Robotics &amp; Mechatronics</p>
+
+  <h2>WEBSITES, PORTFOLIOS, PROFILES</h2>
+  <ul><li><a href="https://www.linkedin.com/in/aaron-jaison-ba1965386">linkedin.com/in/aaron-jaison-ba1965386</a></li><li>github.com/TheOne0701</li></ul>
+
+  <h2>PROJECTS</h2>
+  <ul>
+   <li>Six-Degree-of-Freedom Bipedal Robot, Technologies: ESP32, PCA9685, servo motors, MPU6050, Embedded C/C++. Designed and developed a 6-DOF bipedal robot focused on coordinated leg articulation, centre-of-gravity shifting and dynamic stability. Implemented servo-based actuation using an ESP32 and PCA9685 PWM driver for synchronized joint control. Worked on kinematic motion planning, servo calibration and balance-oriented locomotion mechanisms. Explored sensor-based feedback concepts to improve movement coordination and stability.</li>
+   <li>Modular Snake Robot, Technologies: Fusion 360, 3D printing, MG996R servo motors, Raspberry Pi, embedded systems. Designing a modular robot with six interconnected body segments and five ball-and-socket joints for multi-directional articulation. Developing a compact mechanical architecture with integrated servo mounts and a dedicated control module for coordinated segment movement. Working on 3D CAD modelling, joint optimisation, structural validation and additive manufacturing of the prototype. Developing the control architecture for basic serpentine locomotion, with scope for obstacle navigation and future autonomous movement.</li>
+   <li>Continuum Robotic Arm &mdash; Design Team | Christ University, Bengaluru | Ongoing. Designing a tendon-driven continuum manipulator using braided Dyneema tendons and modular vertebrae; modelling components in CAD and developing kinematic logic for multi-axis bending.</li>
+   <li>Electric Motorcycle Conversion &mdash; Team Member | Student Engineering Team | Ongoing. Contributing to a Bajaj Pulsar electric conversion through drivetrain and power-electronics integration; designing component mounts and assisting with throttle interfaces and wiring.</li>
+  </ul>
+
+  <h2>LEADERSHIP &amp; ACTIVITIES</h2>
+  <ul><li>House Captain (Class X)</li><li>District-level Table Tennis and Badminton competitor</li></ul>
+
+  <h2>LANGUAGES</h2>
+  <div class="langs"><div><p class="r"><b>English:</b><span>C2</span></p><i>Proficient (C2)</i></div><div><p class="r"><b>Hindi:</b><span>C2</span></p><i>Proficient (C2)</i></div><div><p class="r"><b>Malayalam:</b><span>Native</span></p><i>Native</i></div></div>
+
+  <h2>ACCOMPLISHMENTS</h2>
+  <ul><li>Governors Gold Medal (90+ in all subjects) - Grade 10</li><li>Governors Gold Medal (90+ in all subjects) - Grade 12</li></ul>
+ </article>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -921,6 +977,8 @@ const toast=$('toast');let tt;
 function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1800)}
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText('jaisonaaron1@gmail.com');say('✓ Email copied')}catch(e){location.href='mailto:jaisonaaron1@gmail.com'}};
 $('print').onclick=()=>print();
+if(document.fonts)addEventListener('load',()=>{['400 13px "IBM Plex Sans"','700 13px "IBM Plex Sans"','700 12px "Chakra Petch"'].forEach(f=>document.fonts.load(f).catch(()=>{}))});
+let _ttl=document.title;addEventListener('beforeprint',()=>{_ttl=document.title;document.title='Aaron Jaison CV'});addEventListener('afterprint',()=>{document.title=_ttl});
 
 /* card livery + spotlight */
 document.querySelectorAll('.card').forEach(c=>{const l=document.createElement('span');l.className='livery';c.appendChild(l)});
