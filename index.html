@@ -509,12 +509,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 #cvprint .langs i{display:block;font-style:normal}
 #cvprint.sheet a{color:var(--ink);overflow-wrap:anywhere}
 @media print{
-  @page{size:A4;margin:12mm}
+  /* zero page margin leaves the browser no room for its date/title/URL header and footer;
+     the sheet carries the margin itself, repeated on every page */
+  @page{size:A4;margin:0}
   :root{color-scheme:light!important}
   html,body{background:#fff!important;color:#14202c!important;margin:0}
   body::before,body::after{display:none!important}
   body>*:not(#cvprint){display:none!important}
-  #cvprint{display:block!important;--paper:#fff;--ink:#14202c;--ink2:#4c5d6e;--rule:#cfd8e1;padding:0!important;font-family:'IBM Plex Sans',system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #cvprint{display:block!important;--paper:#fff;--ink:#14202c;--ink2:#4c5d6e;--rule:#cfd8e1;padding:14mm 15mm!important;-webkit-box-decoration-break:clone;box-decoration-break:clone;font-family:'IBM Plex Sans',system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #cvprint h1,#cvprint h2,#cvprint h3{line-height:1.15;font-style:normal;text-transform:none}
   #cvprint h2,#cvprint h3{font-family:'Chakra Petch',system-ui,sans-serif;font-weight:700;break-after:avoid}
   #cvprint h1{line-height:1.02}
