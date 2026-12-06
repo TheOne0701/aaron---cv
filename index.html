@@ -111,13 +111,13 @@ h1,h2,h3,h4{font-family:var(--disp);line-height:1;margin:0;font-weight:800;lette
 .hint b{color:var(--cy);font-weight:400}
 .scan-lbl{position:absolute;z-index:3;font:400 10px var(--mono);color:var(--mute);letter-spacing:.12em;pointer-events:none}
 @media(max-width:900px){
-  .hero .wrap{padding-top:96px}
+  .hero .wrap{padding-top:92px;padding-bottom:calc(min(58vw,270px) + 72px)}
   .dash{top:auto;bottom:14px;right:auto;left:var(--pad);width:auto}
   .dash .dh,.dash .lo,.dash .ft{display:none}
   .dash .dg{border-bottom:0}.dash .dg div{padding:8px 12px}.dash .dg b{font-size:20px}
   .hint{left:auto;right:var(--pad);bottom:22px;text-align:right;max-width:38%}
 }
-@media(max-width:600px){.hint{display:none}.dash{right:var(--pad)}.dash .dg div{text-align:left}}
+@media(max-width:600px){.hint{display:none}.ctas{gap:10px}.btn{font-size:13px;padding:11px 15px;letter-spacing:.1em}.role{margin:16px 0 22px}.kicker{margin-bottom:14px}.dash{right:var(--pad)}.dash .dg div{text-align:left}}
 
 /* ---------- kerb band ---------- */
 .kerb{height:14px;background:repeating-linear-gradient(90deg,var(--or) 0 40px,#f3f3f5 40px 80px);opacity:.9}
@@ -1040,7 +1040,9 @@ const SL=LANES.map(([z0,y0])=>{const pts=[];for(let x=3.8;x>=-4.4;x-=.12){let y=
  pts.push([x,y,z])}return{pts,fast:Math.abs(z0)<1&&y0<1.1,off:Math.random()*400}});
 function layout(){W=hero.clientWidth;H=hero.clientHeight;mobile=W<900;DPR=Math.min(devicePixelRatio||1,mobile?1.75:2);
  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);c.setTransform(DPR,0,0,DPR,0,0);
- if(mobile){cx=W*.5;cy=H-240;sc=Math.min(W/4.6,80)}else{cx=W*.68;cy=H*.66;sc=Math.min(W*.46/4.8,H*.13)}
+ if(mobile){const wr=hero.querySelector('.wrap'),ct=hero.querySelector('.ctas'),dash=hero.querySelector('.dash');
+  const top=wr.offsetTop+ct.offsetTop+ct.offsetHeight+18,bot=H-(dash?dash.offsetHeight+34:90),room=Math.max(140,bot-top);
+  sc=Math.min(W/5.2,room/3.3,76);cx=W*.5;cy=top+room*.58}else{cx=W*.68;cy=H*.66;sc=Math.min(W*.46/4.8,H*.13)}
  if(!running)frame(performance.now())}
 /* body-local -> world (roll about x, pitch about z, heave) -> camera -> screen */
 let cr,sr,cp,sp,cY,sY,cP,sP;
