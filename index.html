@@ -383,48 +383,46 @@ section.sec{padding:110px 0}
 .season .sc{font:900 italic 46px/1 var(--disp)}
 @media(max-width:860px){.quali{grid-template-columns:1fr}.trow{grid-template-columns:40px 1fr 80px 64px;padding:14px 16px}.trow .t{font-size:24px}.tower .hd{padding:16px}}
 
-/* ---------- honours: stats strip + trophy cabinet ---------- */
-.hs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px;padding:0}
-.hs>div{padding:22px 24px;border-right:1px solid var(--line)}.hs>div:last-child{border-right:0}
-.hs b{display:block;font:900 italic clamp(40px,5vw,58px)/.95 var(--disp);font-variant-numeric:tabular-nums}
-.hs b span{color:var(--or)}
-.hs small{display:block;font:400 10px var(--mono);color:var(--fg2);letter-spacing:.14em;margin-top:8px}
-.hs p{margin:4px 0 0;font-size:13px;color:var(--mute)}
-.cab{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
-.tro{padding:0;display:flex;flex-direction:column}
-.tro::before{content:"";position:absolute;left:0;top:0;width:56px;height:3px;background:var(--m);z-index:2}
-.tv{position:relative;height:210px;display:grid;place-items:center;border-bottom:1px solid var(--line);overflow:hidden;
- background:radial-gradient(55% 60% at 50% 42%,var(--glow),transparent 70%),linear-gradient(180deg,#121216,#0e0e11)}
-.tv::after{content:"";position:absolute;left:18%;right:18%;bottom:16px;height:10px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.7),transparent)}
-.tv svg{height:172px;width:auto;position:relative;z-index:1;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.tv .sway{transform-box:view-box;transform-origin:60px 0;animation:sway 7s ease-in-out infinite}
-@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
-.tv .sweep{transform:translateX(0)}
-.tro.in .sweep{animation:sw1 1.2s var(--sd2,.4s) cubic-bezier(.4,0,.2,1) both}
-.tro:hover .sweep{animation:sw2 .9s cubic-bezier(.4,0,.2,1) both}
-@keyframes sw1{from{transform:translateX(0)}to{transform:translateX(190px)}}
-@keyframes sw2{from{transform:translateX(0)}to{transform:translateX(190px)}}
-.tb{padding:20px 22px 16px}
-.tb small{font:400 10px var(--mono);color:var(--m);letter-spacing:.14em}
-.tb h3{font:800 italic 25px/1.02 var(--disp);text-transform:uppercase;margin:8px 0 6px}
-.tb p{margin:0;color:var(--mute);font-size:14px;line-height:1.5}
-.tm{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:14px 22px;border-top:1px solid var(--line)}
-.tm span{font:400 10px var(--mono);color:var(--mute);letter-spacing:.12em}
-.tm b{font:900 italic 26px/1 var(--disp);color:var(--m);font-variant-numeric:tabular-nums}
-.rad.wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:6px 40px;padding:24px 28px}
-.rad.wide .rl{display:flex;flex-direction:column}
-.rad.wide .rx{margin-top:auto}
-@media(max-width:1000px){.cab{grid-template-columns:repeat(2,minmax(0,1fr))}.hs{grid-template-columns:repeat(2,minmax(0,1fr))}.hs>div:nth-child(2){border-right:0}.hs>div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
-@media(max-width:760px){.rad.wide{grid-template-columns:1fr;padding:22px 20px}.rad.wide .rx{margin-top:12px;order:3}}
-@media(max-width:600px){
- .cab{grid-template-columns:1fr;gap:12px}
- .tro{display:grid;grid-template-columns:118px minmax(0,1fr);grid-template-rows:1fr auto}
- .tv{grid-row:1/3;height:auto;min-height:150px;border-bottom:0;border-right:1px solid var(--line)}
- .tv svg{height:118px}.tv::after{bottom:10px}
- .tb{padding:16px 16px 10px}.tb h3{font-size:21px}.tb p{font-size:13px}
- .tm{padding:10px 16px}.tm b{font-size:22px}
- .hs>div{padding:16px}.hs p{font-size:12px}
-}
+/* ---------- podium (interactive) ---------- */
+#podium{position:relative}
+.pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:14px;align-items:end;margin-bottom:20px}
+.step{display:flex;flex-direction:column;align-items:stretch}
+.flip{all:unset;cursor:pointer;display:block;perspective:900px;margin:0 6px 14px;min-height:178px;position:relative}
+.flip:focus-visible{outline:2px solid var(--cy);outline-offset:4px}
+.flip .in{display:block;position:relative;width:100%;height:100%;min-height:178px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .fa,.flip .fb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:12px}
+.flip .fb{transform:rotateY(180deg);background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--c);justify-content:center;gap:6px}
+.flip .fa h3{font:800 italic 24px/1.05 var(--disp);text-transform:uppercase}
+.flip .fa p{margin:6px 0 0;color:var(--mute);font-size:13.5px}
+.flip .fa small{margin-top:8px;font:400 9px var(--mono);color:var(--c);letter-spacing:.14em}
+.flip .fb b{font:900 italic 34px/1 var(--disp);color:var(--c)}
+.flip .fb span{font:400 10px var(--mono);color:var(--mute);letter-spacing:.12em}
+.flip .fb p{margin:0;font-size:13.5px;color:var(--fg2)}
+.medal{width:56px;height:56px;margin-bottom:10px;transition:transform .5s cubic-bezier(.3,1.6,.4,1)}
+.flip:hover .medal{transform:translateY(-6px) rotate(-8deg)}
+.step .blk{box-sizing:border-box;width:100%;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-top:4px solid var(--c);display:grid;place-items:center;font:900 italic 64px var(--disp);color:var(--c);transform-origin:50% 100%;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.9,.3,1.15),background .3s;position:relative;overflow:hidden}
+.pod.in .step .blk{transform:scaleY(1)}
+.step.p1{--c:var(--cy)}.step.p2{--c:#d9d9e0}.step.p3{--c:#e08b4c}
+.step.p1 .blk{height:200px;transition-delay:.35s}.step.p2 .blk{height:150px;transition-delay:.15s}.step.p3 .blk{height:110px;transition-delay:.5s}
+.pod-hint{font:400 10px var(--mono);color:var(--mute);letter-spacing:.12em;text-align:center;margin:-6px 0 18px}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lead2{padding:0;display:flex;flex-direction:column}
+.sports{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:auto}
+.sport{padding:20px 24px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--line);transition:background .25s}
+.sport:last-child{border-right:0}
+.sport:hover{background:rgba(255,255,255,.025)}
+.sport svg{width:46px;height:46px;margin-bottom:8px;fill:none;stroke:var(--cy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.sport .sw{transform-box:fill-box;transform-origin:70% 80%;transition:transform .5s cubic-bezier(.3,1.6,.4,1)}
+.sport:hover .sw{transform:rotate(-18deg)}
+.sport .bl{fill:var(--or);stroke:none;transition:transform .5s cubic-bezier(.3,1.6,.4,1)}
+.sport:hover .bl{transform:translate(-6px,-6px)}
+.sport b{font:800 italic 22px var(--disp);text-transform:uppercase}
+.sport span{font:400 10px var(--mono);color:var(--mute);letter-spacing:.14em}
+.lead2 .tx2{padding:24px 24px 20px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.lead2 small{font:400 11px var(--mono);color:var(--or);letter-spacing:.12em}
+.lead2 h3{font:800 italic 28px var(--disp);text-transform:uppercase}
+.lead2 p{margin:0;color:var(--mute)}
 .rad{padding:22px 24px}
 .rad h3{font:800 italic 22px var(--disp);text-transform:uppercase;margin-bottom:4px}
 .radh{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -528,7 +526,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <a class="logo" href="#top" aria-label="Aaron Jaison, back to top"><span class="no">07</span><span>A. Jaison<small>ROBOTICS · MECHATRONICS</small></span></a>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Sections">
-   <a href="#driver"><b>01</b>Driver</a><a href="#spec"><b>02</b>Spec</a><a href="#garage"><b>03</b>Garage</a><a href="#quali"><b>04</b>Quali</a><a href="#podium"><b>05</b>Honours</a><a href="#radio"><b>06</b>Radio</a>
+   <a href="#driver"><b>01</b>Driver</a><a href="#spec"><b>02</b>Spec</a><a href="#garage"><b>03</b>Garage</a><a href="#quali"><b>04</b>Quali</a><a href="#podium"><b>05</b>Podium</a><a href="#radio"><b>06</b>Radio</a>
   </nav>
  </div>
 </header>
@@ -819,69 +817,43 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 <section class="sec" id="podium">
  <div class="wrap">
-  <div class="sh rv"><div><p class="tag">05 · Honours</p><h2>Achievements</h2></div><p>Silverware so far — and the radio channels this driver understands.</p></div>
-  <div class="panel hs corner rv">
-   <div><b data-n="2" data-pad="2">02</b><small>GOLD MEDALS</small><p>Governor's, Class X &amp; XII</p></div>
-   <div><b data-n="90" data-suf="+">90<span>+</span></b><small>IN EVERY SUBJECT</small><p>Both board years</p></div>
-   <div><b data-n="1" data-pad="2">01</b><small>CAPTAINCY</small><p>House Captain, Class X</p></div>
-   <div><b data-n="2" data-pad="2">02</b><small>SPORTS</small><p>District level</p></div>
+  <div class="sh rv"><div><p class="tag">05 · Podium</p><h2>Achievements</h2></div><p>Tap a trophy to read the details.</p></div>
+  <div class="pod rv" id="pod">
+   <div class="step p2">
+    <button class="flip" aria-pressed="false" aria-label="Governor's Gold Medal, Grade 10 — show details"><span class="in">
+     <span class="fa"><svg class="medal" viewBox="0 0 54 54" aria-hidden="true"><path d="M18 2 L24 18 M36 2 L30 18" stroke="#d9d9e0" stroke-width="3" fill="none"/><circle cx="27" cy="33" r="16" fill="none" stroke="#d9d9e0" stroke-width="3"/><text x="27" y="39" text-anchor="middle" font-family="Saira Condensed,Impact" font-weight="900" font-size="16" fill="#d9d9e0">10</text></svg><h3>Governor's Gold Medal</h3><p>Grade 10</p><small>TAP ↻</small></span>
+     <span class="fb"><span>ICSE · CLASS X · 2023</span><b>96.2%</b><p>Awarded for scoring 90+ in every subject.</p><span>HIRANANDANI FOUNDATION SCHOOL</span></span>
+    </span></button>
+    <div class="blk">P2</div>
+   </div>
+   <div class="step p1">
+    <button class="flip" aria-pressed="false" aria-label="Governor's Gold Medal, Grade 12 — show details"><span class="in">
+     <span class="fa"><svg class="medal" viewBox="0 0 54 54" aria-hidden="true"><path d="M18 2 L24 18 M36 2 L30 18" stroke="#ffd400" stroke-width="3" fill="none"/><circle cx="27" cy="33" r="16" fill="none" stroke="#ffd400" stroke-width="3"/><text x="27" y="39" text-anchor="middle" font-family="Saira Condensed,Impact" font-weight="900" font-size="16" fill="#ffd400">12</text></svg><h3>Governor's Gold Medal</h3><p>Grade 12</p><small>TAP ↻</small></span>
+     <span class="fb"><span>ISC · CLASS XII SCIENCE · 2025</span><b>91.5%</b><p>Awarded for scoring 90+ in every subject — the double.</p><span>HIRANANDANI FOUNDATION SCHOOL</span></span>
+    </span></button>
+    <div class="blk">P1</div>
+   </div>
+   <div class="step p3">
+    <button class="flip" aria-pressed="false" aria-label="House Captain — show details"><span class="in">
+     <span class="fa"><svg class="medal" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 4 L44 10 V24 C44 35 36 44 27 48 C18 44 10 35 10 24 V10 Z" fill="none" stroke="#e08b4c" stroke-width="3"/><path d="M19 26 L25 32 L36 20" fill="none" stroke="#e08b4c" stroke-width="3"/></svg><h3>House Captain</h3><p>Class X</p><small>TAP ↻</small></span>
+     <span class="fb"><span>LEADERSHIP</span><b>CAPTAIN</b><p>Led the house in Class X.</p><span>HIRANANDANI FOUNDATION SCHOOL</span></span>
+    </span></button>
+    <div class="blk">P3</div>
+   </div>
   </div>
-  <div class="cab">
-   <article class="panel tro rv" style="--m:#ffd400;--glow:rgba(255,212,0,.16)">
-    <div class="tv"><svg viewBox="0 0 120 160" aria-hidden="true">
-     <defs><linearGradient id="au1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4b8"/><stop offset=".38" stop-color="#ffd23a"/><stop offset=".72" stop-color="#b98a10"/><stop offset="1" stop-color="#ffe27a"/></linearGradient><clipPath id="dc1"><circle cx="60" cy="104" r="40"/></clipPath></defs>
-     <g class="sway"><path d="M36 0H56L66 64H50Z" fill="#ff2a2a"/><path d="M84 0H64L54 64H70Z" fill="#b51a1a"/><path d="M44 0H49L59 60H56Z" fill="#ffd400"/><path d="M76 0H71L61 60H64Z" fill="#ffd400" opacity=".8"/>
-      <rect x="50" y="58" width="20" height="10" rx="2" fill="#8a6a12"/>
-      <circle cx="60" cy="104" r="40" fill="url(#au1)"/><circle cx="60" cy="104" r="33" fill="none" stroke="#7d5c06" stroke-opacity=".55" stroke-width="1.4"/>
-      <path d="M36 116C32 104 34 92 42 84M84 116C88 104 86 92 78 84" fill="none" stroke="#7d5c06" stroke-opacity=".6" stroke-width="2" stroke-dasharray="4 3"/>
-      <text x="60" y="114" text-anchor="middle" font-family="Saira Condensed,Impact,sans-serif" font-weight="900" font-style="italic" font-size="30" fill="#6e5005">XII</text>
-      <g clip-path="url(#dc1)"><path class="sweep" d="M-10 50H6L-24 160H-40Z" fill="#fff" opacity=".55"/></g></g></svg></div>
-    <div class="tb"><small>HONOUR · CLASS XII</small><h3>Governor's Gold Medal</h3><p>Scored 90+ in every subject.</p></div>
-    <div class="tm"><span>ISC SCIENCE · 2025</span><b>91.5%</b></div>
-   </article>
-   <article class="panel tro rv" style="--m:#ffd400;--glow:rgba(255,212,0,.13)">
-    <div class="tv"><svg viewBox="0 0 120 160" aria-hidden="true">
-     <defs><linearGradient id="au2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4b8"/><stop offset=".38" stop-color="#ffd23a"/><stop offset=".72" stop-color="#b98a10"/><stop offset="1" stop-color="#ffe27a"/></linearGradient><clipPath id="dc2"><circle cx="60" cy="104" r="40"/></clipPath></defs>
-     <g class="sway" style="animation-delay:-2.4s"><path d="M36 0H56L66 64H50Z" fill="#ff2a2a"/><path d="M84 0H64L54 64H70Z" fill="#b51a1a"/><path d="M44 0H49L59 60H56Z" fill="#ffd400"/><path d="M76 0H71L61 60H64Z" fill="#ffd400" opacity=".8"/>
-      <rect x="50" y="58" width="20" height="10" rx="2" fill="#8a6a12"/>
-      <circle cx="60" cy="104" r="40" fill="url(#au2)"/><circle cx="60" cy="104" r="33" fill="none" stroke="#7d5c06" stroke-opacity=".55" stroke-width="1.4"/>
-      <path d="M36 116C32 104 34 92 42 84M84 116C88 104 86 92 78 84" fill="none" stroke="#7d5c06" stroke-opacity=".6" stroke-width="2" stroke-dasharray="4 3"/>
-      <text x="60" y="114" text-anchor="middle" font-family="Saira Condensed,Impact,sans-serif" font-weight="900" font-style="italic" font-size="30" fill="#6e5005">X</text>
-      <g clip-path="url(#dc2)"><path class="sweep" d="M-10 50H6L-24 160H-40Z" fill="#fff" opacity=".55"/></g></g></svg></div>
-    <div class="tb"><small>HONOUR · CLASS X</small><h3>Governor's Gold Medal</h3><p>Scored 90+ in every subject.</p></div>
-    <div class="tm"><span>ICSE · 2023</span><b>96.2%</b></div>
-   </article>
-   <article class="panel tro rv" style="--m:#e6e6ee;--glow:rgba(230,230,238,.10)">
-    <div class="tv"><svg viewBox="0 0 120 160" aria-hidden="true">
-     <defs><linearGradient id="ag3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#c9cad4"/><stop offset=".75" stop-color="#7c7e8c"/><stop offset="1" stop-color="#e3e4ec"/></linearGradient><clipPath id="dc3"><path d="M14 66Q60 46 106 66V112Q60 92 14 112Z"/></clipPath></defs>
-     <g class="sway" style="animation-delay:-4.1s">
-      <path d="M14 66Q60 46 106 66V112Q60 92 14 112Z" fill="url(#ag3)"/>
-      <path d="M14 71Q60 51 106 71M14 107Q60 87 106 107" fill="none" stroke="#ff2a2a" stroke-width="3"/>
-      <text x="60" y="98" text-anchor="middle" font-family="Saira Condensed,Impact,sans-serif" font-weight="900" font-style="italic" font-size="38" fill="#ff2a2a">C</text>
-      <path d="M14 66Q60 46 106 66V112Q60 92 14 112Z" fill="none" stroke="#5c5e6a" stroke-width="1.2"/>
-      <g clip-path="url(#dc3)"><path class="sweep" d="M-10 40H6L-24 140H-40Z" fill="#fff" opacity=".6"/></g></g></svg></div>
-    <div class="tb"><small>LEADERSHIP · CLASS X</small><h3>House Captain</h3><p>Led the house at Hiranandani Foundation School.</p></div>
-    <div class="tm"><span>HFS · THANE</span><b>C</b></div>
-   </article>
-   <article class="panel tro rv" style="--m:#ff6a3d;--glow:rgba(255,106,61,.12)">
-    <div class="tv"><svg viewBox="0 0 120 160" aria-hidden="true">
-     <defs><linearGradient id="st4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f1f6"/><stop offset=".6" stop-color="#9a9cab"/><stop offset="1" stop-color="#d9dae3"/></linearGradient><clipPath id="dc4"><rect x="0" y="20" width="120" height="130"/></clipPath></defs>
-     <g class="sway" style="animation-delay:-1.2s">
-      <g transform="rotate(28 60 92)"><ellipse cx="60" cy="58" rx="17" ry="23" fill="none" stroke="url(#st4)" stroke-width="3.5"/><path d="M48 46H72M46 54H74M46 62H74M48 70H72M54 37V79M60 35V81M66 37V79" stroke="#8a8c99" stroke-width=".8"/><path d="M60 81V128" stroke="url(#st4)" stroke-width="3.5"/><rect x="56.5" y="112" width="7" height="22" rx="2.5" fill="#ff6a3d"/></g>
-      <g transform="rotate(-30 60 92)"><ellipse cx="60" cy="72" rx="20" ry="22" fill="#ff2a2a"/><ellipse cx="60" cy="72" rx="20" ry="22" fill="none" stroke="#7a0f0f" stroke-width="1.5"/><path d="M51 62Q60 56 69 62" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><rect x="56" y="92" width="8" height="34" rx="3" fill="#c8a26a"/><rect x="56" y="92" width="8" height="8" fill="#8a6a3a"/></g>
-      <g transform="translate(86 26)"><path d="M-6 -10L0 6L6 -10Z" fill="#f3f3f5"/><circle cx="0" cy="8" r="4" fill="#ffd400"/></g>
-      <g clip-path="url(#dc4)"><path class="sweep" d="M-10 30H4L-26 150H-40Z" fill="#fff" opacity=".22"/></g></g></svg></div>
-    <div class="tb"><small>SPORT · DISTRICT LEVEL</small><h3>District-level athlete</h3><p>Competed in table tennis and badminton.</p></div>
-    <div class="tm"><span>TABLE TENNIS · BADMINTON</span><b>×2</b></div>
-   </article>
-  </div>
-  <div class="panel rad wide rv">
-   <div class="rl"><div class="radh"><h3>Radio channels</h3><button class="snd" id="snd" type="button" aria-pressed="true">SOUND · ON</button></div><p class="sub">TAP A CHANNEL TO TUNE IN</p>
-    <div class="rx" aria-live="polite"><small id="rxl">INCOMING · ENGLISH</small><p id="rxm">Radio check — loud and clear.</p></div></div>
-   <div class="rc">
+  <div class="more">
+   <div class="panel lead2 rv">
+    <div class="tx2"><small>EXTRA · SPORT</small><h3>District-level athlete</h3><p>Competed in table tennis and badminton at district level.</p></div>
+    <div class="sports">
+     <div class="sport"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="sw"><ellipse cx="22" cy="18" rx="13" ry="14" fill="rgba(255,42,42,.25)" stroke="#ff2a2a"/><rect x="19" y="31" width="6" height="13" rx="2" fill="#ffd400" stroke="none"/></g><circle class="bl" cx="40" cy="10" r="3.2"/></svg><b>Table tennis</b><span>DISTRICT LEVEL</span></div>
+     <div class="sport"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="sw"><path d="M24 30 L14 8 M24 30 L20 7 M24 30 L28 7 M24 30 L34 8 M15 14 H33 M17 20 H31"/><circle cx="24" cy="35" r="6"/></g></svg><b>Badminton</b><span>DISTRICT LEVEL</span></div>
+    </div>
+   </div>
+   <div class="panel rad rv"><div class="radh"><h3>Radio channels</h3><button class="snd" id="snd" type="button" aria-pressed="true">SOUND · ON</button></div><p class="sub">TAP A CHANNEL TO TUNE IN</p>
     <button class="ch" aria-pressed="true" data-m="Radio check — loud and clear."><span><b>English</b><span class="l">PROFICIENT · C2</span></span><span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
     <button class="ch" aria-pressed="false" data-m="रेडियो चेक — आवाज़ एकदम साफ़ है।"><span><b>Hindi</b><span class="l">PROFICIENT · C2</span></span><span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
     <button class="ch" aria-pressed="false" data-m="റേഡിയോ ചെക്ക് — വ്യക്തമായി കേൾക്കാം."><span><b>Malayalam</b><span class="l">NATIVE</span></span><span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+    <div class="rx" aria-live="polite"><small id="rxl">INCOMING · ENGLISH</small><p id="rxm">Radio check — loud and clear.</p></div>
    </div>
   </div>
  </div>
@@ -972,7 +944,7 @@ document.querySelectorAll('.rv').forEach(el=>rvIO.observe(el));
 document.querySelectorAll('.sh').forEach(sh=>{const t=sh.querySelector('.tag');if(t)sh.dataset.n=t.textContent.trim().slice(0,2)});
 
 /* active nav + track map sector */
-const links=[...nav.querySelectorAll('a')],names={top:'GRID',driver:'T1 · DRIVER',spec:'T2 · SPEC',garage:'T3 · GARAGE',quali:'T4 · QUALI',podium:'T5 · HONOURS',radio:'T6 · PIT'};
+const links=[...nav.querySelectorAll('a')],names={top:'GRID',driver:'T1 · DRIVER',spec:'T2 · SPEC',garage:'T3 · GARAGE',quali:'T4 · QUALI',podium:'T5 · PODIUM',radio:'T6 · PIT'};
 const secIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));$('sector').textContent=names[e.target.id]||''}}),{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('section').forEach(s=>secIO.observe(s));
 
@@ -1267,11 +1239,8 @@ let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(layout,60)}).obser
 $('sys').addEventListener('scroll',()=>{},{passive:true});
 layout();if(RM){for(let k=0;k<80;k++){step(performance.now());}build();draw(performance.now(),false)}
 })();
-/* ---------- honours: counters, medal tilt ---------- */
-new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();document.querySelectorAll('.hs b[data-n]').forEach(el=>{const end=+el.dataset.n,pad=+(el.dataset.pad||0),suf=el.dataset.suf?'<span>'+el.dataset.suf+'</span>':'';
- if(RM){el.innerHTML=String(end).padStart(pad,'0')+suf;return}const st=performance.now();(function tick(now){const u=clamp((now-st)/1100),v=Math.round(end*(1-Math.pow(1-u,3)));el.innerHTML=String(v).padStart(pad,'0')+suf;if(u<1)requestAnimationFrame(tick)})(st)})},{threshold:.4}).observe(document.querySelector('.hs'));
-document.querySelectorAll('.tro').forEach((t,i)=>t.style.setProperty('--sd2',(.35+i*.12)+'s'));
-if(FINE)document.querySelectorAll('.tro .tv').forEach(v=>{const svg=v.querySelector('svg');v.addEventListener('pointermove',e=>{const r=v.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;svg.style.transform=`perspective(500px) rotateY(${x*22}deg) rotateX(${-y*14}deg) scale(1.04)`});v.addEventListener('pointerleave',()=>{svg.style.transform=''})});
+/* ---------- podium: flip cards, radio ---------- */
+document.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>{const on=!f.classList.contains('on');f.classList.toggle('on',on);f.setAttribute('aria-pressed',on)}));
 /* radio channels */
 const chs=[...document.querySelectorAll('.ch')];
 /* team-radio style blip, synthesised with Web Audio (no audio files): static burst + two-tone beep in,
